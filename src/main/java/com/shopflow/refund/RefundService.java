@@ -18,6 +18,12 @@ public class RefundService {
     }
 
     public RefundDecision decide(RefundRequest req) {
+        if (req.reason() == null) {
+            return RefundDecision.REJECTED_MISSING_REASON;
+        }
+        if (req.reason() == RefundReason.OTHER && (req.note() == null || req.note().isBlank())) {
+            return RefundDecision.REJECTED_MISSING_REASON;
+        }
         long age = ChronoUnit.DAYS.between(req.orderDate(), LocalDate.now(clock));
         if (age > REFUND_WINDOW_DAYS) {
             return RefundDecision.REJECTED_WINDOW_EXPIRED;
