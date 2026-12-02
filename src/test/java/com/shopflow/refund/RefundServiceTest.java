@@ -18,8 +18,8 @@ class RefundServiceTest {
     @Test
     void refunds_outside_the_window_are_rejected() {
         assertEquals(RefundDecision.REJECTED_WINDOW_EXPIRED,
-                service.decide(new RefundRequest("o-1", new BigDecimal("500"), today.minusDays(16))));
+                service.decide(new RefundRequest("o-1", new BigDecimal("500"), today.minusDays(31))));
         assertEquals(RefundDecision.PENDING_REVIEW,
-                service.decide(new RefundRequest("o-1", new BigDecimal("500"), today.minusDays(15))));
+                service.decide(new RefundRequest("o-1", new BigDecimal("500"), today.minusDays(30))));
     }
 }
