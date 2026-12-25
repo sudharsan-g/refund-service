@@ -9,7 +9,7 @@ import java.time.temporal.ChronoUnit;
 @Service
 public class RefundService {
 
-    static final int REFUND_WINDOW_DAYS = 15;
+    static final int REFUND_WINDOW_DAYS = 30;
 
     private final Clock clock;
 
