@@ -20,7 +20,7 @@ class RefundServiceTest {
         assertEquals(RefundDecision.REJECTED_WINDOW_EXPIRED, service.decide(
                 new RefundRequest("o-1", new BigDecimal("500"), today.minusDays(31), RefundReason.DAMAGED, null)));
         assertEquals(RefundDecision.PENDING_REVIEW, service.decide(
-                new RefundRequest("o-1", new BigDecimal("500"), today.minusDays(30), RefundReason.DAMAGED, null)));
+                new RefundRequest("o-1", new BigDecimal("5000"), today.minusDays(30), RefundReason.DAMAGED, null)));
     }
 
     @Test
@@ -29,7 +29,13 @@ class RefundServiceTest {
                 new RefundRequest("o-1", new BigDecimal("500"), today, null, null)));
         assertEquals(RefundDecision.REJECTED_MISSING_REASON, service.decide(
                 new RefundRequest("o-1", new BigDecimal("500"), today, RefundReason.OTHER, " ")));
+    }
+
+    @Test
+    void refunds_under_2000_are_approved_instantly() {
+        assertEquals(RefundDecision.APPROVED_INSTANT, service.decide(
+                new RefundRequest("o-1", new BigDecimal("1999"), today, RefundReason.DAMAGED, null)));
         assertEquals(RefundDecision.PENDING_REVIEW, service.decide(
-                new RefundRequest("o-1", new BigDecimal("500"), today, RefundReason.OTHER, "changed my mind")));
+                new RefundRequest("o-1", new BigDecimal("2000"), today, RefundReason.DAMAGED, null)));
     }
 }
