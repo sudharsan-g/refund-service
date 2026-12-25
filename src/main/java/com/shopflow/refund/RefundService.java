@@ -15,12 +15,22 @@ public class RefundService {
     static final BigDecimal INSTANT_LIMIT = new BigDecimal("2000");
 
     private final Clock clock;
+    private final RefundNotifier notifier;
 
-    public RefundService(Clock clock) {
+    public RefundService(Clock clock, RefundNotifier notifier) {
         this.clock = clock;
+        this.notifier = notifier;
     }
 
     public RefundDecision decide(RefundRequest req) {
+        RefundDecision decision = evaluate(req);
+        if (decision == RefundDecision.APPROVED_INSTANT) {
+            notifier.refundApproved(req);
+        }
+        return decision;
+    }
+
+    private RefundDecision evaluate(RefundRequest req) {
         if (req.reason() == null) {
             return RefundDecision.REJECTED_MISSING_REASON;
         }
